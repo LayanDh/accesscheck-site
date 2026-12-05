@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <mask id="acm" maskContentUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="white"/>
+      <circle cx="69" cy="22" r="7" fill="black"/>
+      <path d="M64 33 L57 51 H72 L80 66" fill="none" stroke="black" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M46.5 46 A17 17 0 1 0 70.5 68.5" fill="none" stroke="black" stroke-width="7.5" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <path fill="#4F1A20" mask="url(#acm)" d="M60 116 C55 109 18 76 18 46 C18 22.8 36.8 4 60 4 C83.2 4 102 22.8 102 46 C102 76 65 109 60 116 Z"/>
+</svg>
