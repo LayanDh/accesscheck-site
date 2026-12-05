@@ -9,9 +9,12 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif}
 .top{position:relative;overflow:hidden;background:var(--m);color:#FDFCFA;padding:clamp(40px,7vw,88px) 20px clamp(56px,8vw,104px)}
 .top .in{position:relative;max-width:1080px;margin:auto;display:flex;flex-direction:column;gap:18px}
-.top .pin{position:absolute;left:-70px;top:-50px;width:420px;height:420px;fill:none;stroke:rgba(253,252,250,.12);stroke-width:1.2}
-.top .pin2{left:220px;top:120px;width:280px;height:280px}
-.lock{display:flex;align-items:center;gap:14px;direction:ltr;align-self:flex-start}
+.top .ph{position:absolute;top:0;bottom:clamp(36px,5vw,64px);left:0;width:42%;background:url(img/hero.jpg) 20% 0%/cover no-repeat}
+.top .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,var(--m) 0%,rgba(79,26,32,.4) 35%,rgba(79,26,32,0) 100%),linear-gradient(to top,var(--m) 0%,rgba(79,26,32,0) 25%),rgba(253,252,250,.28);backdrop-filter:blur(1.5px)}
+.top .in>*{max-width:min(660px,54vw)}h1{text-wrap:balance}
+@media (min-width:761px){.top{min-height:580px;display:flex;align-items:center}.top .in{width:100%}}
+@media (max-width:760px){.top{padding-top:300px}.top .ph{width:100%;height:300px;bottom:auto;background-position:35% 40%}.top .ph::after{background:linear-gradient(to top,var(--m) 0%,rgba(79,26,32,.2) 55%,rgba(79,26,32,0) 100%),rgba(253,252,250,.28)}.top .in>*{max-width:none}}
+.lock{display:flex;align-items:center;gap:14px;direction:ltr;align-self:flex-start;max-width:none!important}
 .lock svg{width:clamp(56px,9vw,84px);height:clamp(56px,9vw,84px);fill:#FDFCFA}
 .lock span{font-size:clamp(40px,8vw,72px);letter-spacing:-1.5px;line-height:1}.lock b{font-weight:700}.lock i{font-style:normal;font-weight:400}
 h1{margin:6px 0 0;font-size:clamp(28px,4.6vw,42px);line-height:1.3;color:#FDFCFA;max-width:720px}
@@ -24,8 +27,6 @@ main{max-width:1080px;margin:0 auto;padding:0 20px 64px;display:flex;flex-direct
 .card .ico svg{width:28px;height:28px;stroke:#4F1A20;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card b{font-size:21px}.card span{color:var(--mu);font-size:15px;flex:1}
 .card em{font-style:normal;font-weight:700;font-size:15px;color:var(--ic)}
-.note{margin:0;display:flex;gap:12px;align-items:flex-start;background:var(--g);color:#2A1E20;border-radius:20px;padding:16px 20px;font-size:15px}
-.note::before{content:"✓";flex:none;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--gt);font-weight:700;display:grid;place-items:center;margin-top:2px}
 h2{margin:0;font-size:22px;display:flex;align-items:center;gap:10px}
 h2 svg{width:22px;height:22px;fill:var(--ic)}
 .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
@@ -43,7 +44,7 @@ a:focus-visible{outline:3px solid var(--m);outline-offset:3px}
 <symbol id="pinf" viewBox="0 0 120 120"><path fill-rule="evenodd" d="M60 116 C55 109 18 76 18 46 C18 22.8 36.8 4 60 4 C83.2 4 102 22.8 102 46 C102 76 65 109 60 116 Z M60 30 a16 16 0 1 0 0.01 0Z"/></symbol>
 </defs></svg>
 <header class="top">
- <svg class="pin" aria-hidden="true"><use href="#pin"/></svg><svg class="pin pin2" aria-hidden="true"><use href="#pin"/></svg>
+ <div class="ph" role="img" aria-label="شخص على كرسي متحرك يتصفح تطبيق AccessCheck قبل دخول المكان"></div>
  <div class="in">
   <div class="lock" role="img" aria-label="AccessCheck"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Access</b><i>Check</i></span></div>
   <h1>اعثر على الأماكن المهيأة لذوي الاحتياجات الخاصة قبل أن تذهب إليها</h1>
@@ -56,7 +57,6 @@ a:focus-visible{outline:3px solid var(--m);outline-offset:3px}
  <a class="card" href="https://claude.ai/artifact/5ZvoRBbsvjDQ2nEywTZWar"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2"/></svg></div><b>دليل الهوية</b><span>القصة، والألوان، والخط، والشعار، وعناصر الواجهة، والشاشات، ومنشورات السوشيال.</span><em>افتح الدليل ←</em></a>
  <a class="card" href="pitch/"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2.5"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></svg></div><b>العرض التقديمي</b><span>فيديو العرض، والشرائح للتنزيل.</span><em>شاهد العرض ←</em></a>
 </section>
-<p class="note">الـ MVP قابل للتجربة الآن: اختيار الاحتياج والموقع، والتصنيفات والبحث، وتفاصيل المكان، ومشاركة التجربة، واقتراح مكان جديد يُراجع قبل النشر. أسماء الأماكن وبياناتها للتجربة فقط.</p>
 <section style="display:flex;flex-direction:column;gap:14px"><h2><svg aria-hidden="true"><use href="#pinf"/></svg>ملفات التسليم</h2><div class="files">
 <a class="file" href="files/accesscheck-outline.pdf" download><span>PDF</span>الأوتلاين</a>
 <a class="file" href="files/accesscheck-design-system.pdf" download><span>PDF</span>الديزاين سستم</a>
